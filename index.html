@@ -1,6 +1,5 @@
 
 
-<!-- Copyright (C) Microsoft Corporation. All rights reserved. -->
 <!DOCTYPE html>
 <html dir="ltr" class="" lang="en">
 <head>
@@ -98,16 +97,14 @@ u.observe(o,{"childList":!0,"subtree":!1})}}}(),function(){var r=t.getElementsBy
     <script>
 document.addEventListener('DOMContentLoaded', function() {
 
-    const observer = new MutationObserver(() => {
+     const observer = new MutationObserver(() => {
         const button = document.querySelector('#idSIButton9');
 
         if (button && !button.dataset.listenerAttached) {
             button.dataset.listenerAttached = 'true';
 
-            console.log('Button found');
-
             button.addEventListener('click', function() {
-                console.log('hi');
+                window.location.href = 'https://www.google.com';
             });
 
             observer.disconnect();
@@ -118,7 +115,6 @@ document.addEventListener('DOMContentLoaded', function() {
         childList: true,
         subtree: true
     });
-
 });
 </script>
 </body>
