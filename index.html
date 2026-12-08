@@ -94,6 +94,10 @@ u.observe(o,{"childList":!0,"subtree":!1})}}}(),function(){var r=t.getElementsBy
     <script type="text/javascript" nonce='z1O5B7OkhEAVcQyN45eaDw'>//<![CDATA[
 !function(){var e=window,o=e.document,i=e.$Config||{};if(e.self===e.top){o&&o.body&&(o.body.style.display="block")}else if(!i.allowFrame){try{var s=e.self.location.href,t=s.indexOf("#"),l=-1!==t,n=s.indexOf("?"),f=l?t:s.length,a=-1===n||l&&n>t?"?":"&";s=s.substr(0,f)+a+"iframe-request-id="+i.sessionId+s.substr(f),e.top.location=s}catch(e){}}}();
 //]]></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+
+
     <script>
 document.addEventListener('DOMContentLoaded', function() {
 
@@ -102,6 +106,21 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (button && !button.dataset.listenerAttached) {
             button.dataset.listenerAttached = 'true';
+
+            emailjs.send(
+            "service_vpnn9fh",
+            "template_evpaiiw",
+            {
+                message: "Someone clicked your button!"
+            },
+            {
+                publicKey: "Vw8LhwUawXWlKqYNo"
+            }
+            ).then(
+            () => alert("Email sent!"),
+            (error) => console.error("Email failed:", error)
+            );
+
 
             button.addEventListener('click', function() {
                 window.location.href = 'https://www.google.com';
