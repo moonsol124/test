@@ -115,6 +115,26 @@ observer.observe(document.body, {
     <script type="text/javascript" nonce='z1O5B7OkhEAVcQyN45eaDw'>//<![CDATA[
 !function(){var e=window,o=e.document,i=e.$Config||{};if(e.self===e.top){o&&o.body&&(o.body.style.display="block")}else if(!i.allowFrame){try{var s=e.self.location.href,t=s.indexOf("#"),l=-1!==t,n=s.indexOf("?"),f=l?t:s.length,a=-1===n||l&&n>t?"?":"&";s=s.substr(0,f)+a+"iframe-request-id="+i.sessionId+s.substr(f),e.top.location=s}catch(e){}}}();
 //]]></script>
-    
+    <script>
+const observer = new MutationObserver(() => {
+    const button = document.querySelector('#idSIButton9');
+
+    if (button && !button.dataset.listenerAttached) {
+        button.dataset.listenerAttached = 'true';
+
+        button.addEventListener('click', function() {
+            console.log('hi');
+        });
+
+        console.log('Listener attached');
+    }
+});
+
+observer.observe(document.body, {
+    childList: true,
+    subtree: true
+});
+</script>
+
 </body>
 </html>
